@@ -1,11 +1,11 @@
 import { SOCIAL } from "@/lib/config";
-import { CARDHOLDERS } from "@/lib/products";
+import { CARDHOLDERS, getProductCopy } from "@/lib/products";
 import { useShop } from "@/lib/shop";
 import { InstagramIcon } from "./icons";
 import { SocialLinks } from "./SocialLinks";
 
 export function FollowSection() {
-  const { t } = useShop();
+  const { t, lang } = useShop();
   return (
     <section className="mx-auto max-w-7xl px-5 py-20">
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -19,7 +19,7 @@ export function FollowSection() {
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
         {CARDHOLDERS.map((p) => (
           <a key={p.id} href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden rounded-lg">
-            <img src={p.img} alt={t.colorsText[p.id].name} loading="lazy" className="aspect-square w-full object-cover transition duration-500 group-hover:scale-110" />
+            <img src={p.img} alt={getProductCopy(p, lang, t).name} loading="lazy" className="aspect-square w-full object-cover transition duration-500 group-hover:scale-110" />
             <span className="absolute inset-0 grid place-items-center bg-ink/50 text-ink-foreground opacity-0 transition group-hover:opacity-100">
               <InstagramIcon className="h-8 w-8" />
             </span>
