@@ -93,21 +93,6 @@ function Index() {
         </div>
       </section>
 
-      <section id="women-bags" className="border-y border-border bg-secondary/45">
-        <div className="mx-auto max-w-7xl px-5 py-20 md:py-28">
-          <Reveal className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">{t.bagsLabel}</p>
-              <h2 className="mt-3 font-display text-5xl md:text-6xl">{t.bagsLabel}</h2>
-            </div>
-            <p className="max-w-md text-muted-foreground">{t.bagsIntro}</p>
-          </Reveal>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {WOMEN_BAGS.map((p, i) => <Reveal key={p.id} delay={i * 120}><ProductCard p={p} /></Reveal>)}
-          </div>
-        </div>
-      </section>
-
       {/* Editorial split */}
       <section className="bg-ink text-ink-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
