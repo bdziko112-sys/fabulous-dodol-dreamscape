@@ -4,7 +4,7 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { Reveal, useParallax } from "@/components/shop/Reveal";
 import { PACKAGING_INCLUDED, PRICE } from "@/lib/config";
 import { MAD } from "@/lib/i18n";
-import { PRODUCTS } from "@/lib/products";
+import { CARDHOLDERS, WOMEN_BAGS } from "@/lib/products";
 import { useShop } from "@/lib/shop";
 
 export const Route = createFileRoute("/")({
@@ -25,8 +25,8 @@ function Index() {
   const { t, lang } = useShop();
   const heroImg = useParallax(0.25);
   const editImg = useParallax(-0.06);
-  const noir = PRODUCTS.find((p) => p.id === "noir")!;
-  const camel = PRODUCTS.find((p) => p.id === "camel")!;
+  const noir = CARDHOLDERS.find((p) => p.id === "noir")!;
+  const camel = CARDHOLDERS.find((p) => p.id === "camel")!;
   const words = t.tagline.split(" ");
   return (
     <main>
@@ -72,9 +72,39 @@ function Index() {
           <p className="text-muted-foreground">{t.colorsAvailable} · {PRICE} {MAD[lang]}</p>
         </Reveal>
         <div className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {PRODUCTS.map((p, i) => (
+          {CARDHOLDERS.map((p, i) => (
             <Reveal key={p.id} delay={(i % 3) * 120}><ProductCard p={p} /></Reveal>
           ))}
+        </div>
+      </section>
+
+      <section id="women-bags" className="border-y border-border bg-secondary/45">
+        <div className="mx-auto max-w-7xl px-5 py-20 md:py-28">
+          <Reveal className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">{t.bagsLabel}</p>
+              <h2 className="mt-3 font-display text-5xl md:text-6xl">{t.bagsLabel}</h2>
+            </div>
+            <p className="max-w-md text-muted-foreground">{t.bagsIntro}</p>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {WOMEN_BAGS.map((p, i) => <Reveal key={p.id} delay={i * 120}><ProductCard p={p} /></Reveal>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="women-bags" className="border-y border-border bg-secondary/45">
+        <div className="mx-auto max-w-7xl px-5 py-20 md:py-28">
+          <Reveal className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">{t.bagsLabel}</p>
+              <h2 className="mt-3 font-display text-5xl md:text-6xl">{t.bagsLabel}</h2>
+            </div>
+            <p className="max-w-md text-muted-foreground">{t.bagsIntro}</p>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {WOMEN_BAGS.map((p, i) => <Reveal key={p.id} delay={i * 120}><ProductCard p={p} /></Reveal>)}
+          </div>
         </div>
       </section>
 

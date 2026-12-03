@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Heart, Menu, ShoppingBag, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { LANGS } from "@/lib/i18n";
-import { PRODUCTS } from "@/lib/products";
+import { CARDHOLDERS, getProductCopy, WOMEN_BAGS } from "@/lib/products";
 import { useShop } from "@/lib/shop";
 
 export function SiteHeader() {
@@ -21,6 +21,7 @@ export function SiteHeader() {
     on(); window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+  const closeMenu = () => setMenu(false);
   return (
     <header className={`sticky top-0 z-40 transition-all duration-500 ${scrolled ? "bg-background/90 shadow-luxe backdrop-blur-md" : "bg-background"}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4">
@@ -30,15 +31,11 @@ export function SiteHeader() {
             <span className="hidden sm:inline">{t.menu}</span>
           </button>
         </div>
-        <Link to="/" className="font-display text-2xl tracking-[0.3em] md:text-3xl" onClick={() => setMenu(false)}>ORLEVAN</Link>
+        <Link to="/" className="font-display text-2xl tracking-[0.3em] md:text-3xl" onClick={closeMenu}>ORLEVAN</Link>
         <div className="flex flex-1 items-center justify-end gap-3">
           <div role="group" aria-label="Language" className="hidden rounded-full border border-border p-0.5 sm:flex">
-            {LANGS.map((l) => (
-              <button key={l.id} onClick={() => setLang(l.id)} aria-pressed={lang === l.id}
-                className={`min-w-8 rounded-full px-2 py-0.5 text-[11px] font-medium transition ${lang === l.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>
-                {l.label}
-              </button>
-            ))}
+            {LANGS.map((l) => <button key={l.id} onClick={() => setLang(l.id)} aria-pressed={lang === l.id}
+              className={`min-w-8 rounded-full px-2 py-0.5 text-[11px] font-medium transition ${lang === l.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l.label}</button>)}
           </div>
           <span className="relative hidden sm:block" aria-label={`${wishlist.length}`}>
             <Heart className={`h-5 w-5 ${wishlist.length ? "fill-accent text-accent" : ""}`} />
@@ -52,24 +49,42 @@ export function SiteHeader() {
       </div>
       <div className={`grid overflow-hidden border-border transition-all duration-500 ${menu ? "grid-rows-[1fr] border-t" : "grid-rows-[0fr]"}`}>
         <nav className="min-h-0">
-          <div className="mx-auto grid max-w-7xl gap-8 px-5 py-8 md:grid-cols-[1fr_auto]">
-            <ul className="space-y-2">
-              <li className="text-xs uppercase tracking-[0.3em] text-muted-foreground">{t.collection}</li>
-              {PRODUCTS.map((p, i) => (
-                <li key={p.id} className={menu ? "animate-fade-up" : ""} style={{ animationDelay: `${i * 60}ms` }}>
-                  <Link to="/produit/$id" params={{ id: p.id }} onClick={() => setMenu(false)}
-                    className="group inline-flex items-baseline gap-3 font-display text-3xl transition hover:text-accent md:text-4xl">
-                    <span className="text-xs text-muted-foreground">0{i + 1}</span>
-                    <span className="transition-transform duration-300 group-hover:translate-x-2 rtl:group-hover:-translate-x-2">{t.colorsText[p.id].name}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="mx-auto grid max-w-7xl gap-10 px-5 py-8 md:grid-cols-[1fr_auto]">
+            <div className="grid gap-8 sm:grid-cols-2">
+              <div>
+                <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">{t.cardholdersLabel}</p>
+                <ul className="mt-2 space-y-2">
+                  {CARDHOLDERS.map((p, i) => {
+                    const copy = getProductCopy(p, lang, t);
+                    return <li key={p.id} className={menu ? "animate-fade-up" : ""} style={{ animationDelay: `${i * 60}ms` }}>
+                      <Link to="/produit/$id" params={{ id: p.id }} onClick={closeMenu} className="group inline-flex items-baseline gap-3 font-display text-2xl transition hover:text-accent md:text-3xl">
+                        <span className="text-xs text-muted-foreground">0{i + 1}</span><span className="transition-transform duration-300 group-hover:translate-x-2 rtl:group-hover:-translate-x-2">{copy.name}</span>
+                      </Link>
+                    </li>;
+                  })}
+                </ul>
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">{t.bagsLabel}</p>
+                <ul className="mt-2 space-y-2">
+                  {WOMEN_BAGS.map((p, i) => {
+                    const copy = getProductCopy(p, lang, t);
+                    return <li key={p.id} className={menu ? "animate-fade-up" : ""} style={{ animationDelay: `${(i + 5) * 60}ms` }}>
+                      <Link to="/produit/$id" params={{ id: p.id }} onClick={closeMenu} className="group inline-flex items-baseline gap-3 font-display text-2xl transition hover:text-accent md:text-3xl">
+                        <span className="text-xs text-muted-foreground">0{i + 1}</span><span className="transition-transform duration-300 group-hover:translate-x-2 rtl:group-hover:-translate-x-2">{copy.name}</span>
+                      </Link>
+                    </li>;
+                  })}
+                </ul>
+                <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs uppercase tracking-[0.25em]">
+                  <Link to="/faq" onClick={closeMenu} className="transition hover:text-accent">{t.faqNav}</Link>
+                  <Link to="/contact" onClick={closeMenu} className="transition hover:text-accent">{t.contact}</Link>
+                </div>
+              </div>
+            </div>
             <div role="group" aria-label="Language" className="flex gap-2 self-end sm:hidden">
-              {LANGS.map((l) => (
-                <button key={l.id} onClick={() => setLang(l.id)} aria-pressed={lang === l.id}
-                  className={`rounded-full border border-border px-4 py-1.5 text-sm ${lang === l.id ? "bg-primary text-primary-foreground" : ""}`}>{l.label}</button>
-              ))}
+              {LANGS.map((l) => <button key={l.id} onClick={() => setLang(l.id)} aria-pressed={lang === l.id}
+                className={`rounded-full border border-border px-4 py-1.5 text-sm ${lang === l.id ? "bg-primary text-primary-foreground" : ""}`}>{l.label}</button>)}
             </div>
           </div>
         </nav>

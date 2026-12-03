@@ -8,7 +8,8 @@ export const LANGS: { id: Lang; label: string }[] = [
 ];
 
 type ColorText = { name: string; desc: string };
-type Dict = {
+export type FaqItem = { question: string; answer: string };
+export type Dict = {
   category: string; productName: string; tagline: string; heroSub: string; shopNow: string;
   collection: string; shortDesc: string; longDesc: string; addToCart: string; added: string;
   orderWhatsapp: string; cart: string; yourCart: string; empty: string; subtotal: string; total: string;
@@ -20,6 +21,8 @@ type Dict = {
   viewDescription: string; quickView: string; wishlistAdd: string; wishlistRemove: string; adding: string;
   menu: string; colorsAvailable: string; heroKicker: string; editorialTitle: string; editorialText: string;
   giftTitle: string; giftText: string; marquee: string[]; wishlistToast: string; description: string; discover: string;
+  cardholdersLabel: string; bagsLabel: string; bagsIntro: string; faqNav: string; faqTitle: string; faqIntro: string;
+  contactPageTitle: string; contactPageIntro: string; emailLabel: string; supportText: string; faqItems: FaqItem[];
   msg: { hello: string; order: string; color: string; qty: string; unit: string; total: string; customer: string;
     name: string; phone: string; city: string; address: string; thanks: string; product: string };
   colorsText: Record<ColorId, ColorText>;
@@ -50,6 +53,18 @@ viewDescription: "Voir la description", quickView: "Aperçu rapide", wishlistAdd
     giftTitle: "Prêt à offrir", giftText: "Chaque porte-cartes arrive dans sa boîte de présentation, avec dust bag et carte d'authenticité style Chanel.",
     marquee: ["Porte-cartes matelassés", "Commande via WhatsApp", "Coffret inclus", "Finitions dorées"], wishlistToast: "Ajouté à vos favoris",
     description: "Description", discover: "Découvrir",
+    cardholdersLabel: "Porte-cartes", bagsLabel: "Sacs pour femme", bagsIntro: "Une sélection de silhouettes pensées pour accompagner chaque moment.",
+    faqNav: "FAQ", faqTitle: "Questions fréquentes", faqIntro: "Tout ce qu'il faut savoir avant de choisir votre pièce ORLEVAN.",
+    contactPageTitle: "Contactez ORLEVAN", contactPageIntro: "Notre équipe est à votre écoute pour vous accompagner dans votre choix.", emailLabel: "Email", supportText: "Pour toute question, écrivez-nous directement.",
+    faqItems: [
+      { question: "Comment passer une commande ?", answer: "À compléter par ORLEVAN." },
+      { question: "Livrez-vous partout au Maroc ?", answer: "À compléter par ORLEVAN." },
+      { question: "Comment commander via WhatsApp ?", answer: "Ajoutez vos articles au panier, puis ouvrez votre commande préparée dans WhatsApp pour l'envoyer à ORLEVAN." },
+      { question: "Quels moyens de paiement sont disponibles ?", answer: "À compléter par ORLEVAN." },
+      { question: "Quel est le délai de livraison ?", answer: "À compléter par ORLEVAN." },
+      { question: "Puis-je échanger ou retourner un produit ?", answer: "À compléter par ORLEVAN." },
+      { question: "Comment contacter ORLEVAN ?", answer: "Écrivez-nous à orlevanstore@gmail.com ou contactez-nous via WhatsApp." },
+    ],
     msg: { hello: "Bonjour ORLEVAN, je souhaite passer commande :", order: "Commande", color: "Couleur", qty: "Quantité",
       unit: "Prix unitaire", total: "Total de la commande", customer: "Informations client", name: "Nom", phone: "Téléphone",
       city: "Ville", address: "Adresse", thanks: "Merci !", product: "Produit" },
@@ -84,6 +99,18 @@ viewDescription: "View Description", quickView: "Quick view", wishlistAdd: "Add 
     giftTitle: "Ready to gift", giftText: "Every card holder arrives in its presentation box, with a dust bag and a Chanel-style authenticity card.",
     marquee: ["Quilted card holders", "Order via WhatsApp", "Gift box included", "Gold-toned finishes"], wishlistToast: "Added to your wishlist",
     description: "Description", discover: "Discover",
+    cardholdersLabel: "Card holders", bagsLabel: "Women's Bags", bagsIntro: "A considered selection of silhouettes made for every occasion.",
+    faqNav: "FAQ", faqTitle: "Frequently Asked Questions", faqIntro: "Everything you need to know before choosing your ORLEVAN piece.",
+    contactPageTitle: "Contact ORLEVAN", contactPageIntro: "Our team is here to help you choose your next piece.", emailLabel: "Email", supportText: "For any question, write to us directly.",
+    faqItems: [
+      { question: "How can I place an order?", answer: "To be completed by ORLEVAN." },
+      { question: "Do you offer delivery throughout Morocco?", answer: "To be completed by ORLEVAN." },
+      { question: "How can I order through WhatsApp?", answer: "Add your pieces to the cart, then open the prepared order in WhatsApp and send it to ORLEVAN." },
+      { question: "What payment methods are available?", answer: "To be completed by ORLEVAN." },
+      { question: "How long does delivery take?", answer: "To be completed by ORLEVAN." },
+      { question: "Can I exchange or return a product?", answer: "To be completed by ORLEVAN." },
+      { question: "How can I contact ORLEVAN?", answer: "Write to orlevanstore@gmail.com or contact us via WhatsApp." },
+    ],
     msg: { hello: "Hello ORLEVAN, I would like to place an order:", order: "Order", color: "Color", qty: "Quantity",
       unit: "Unit price", total: "Order total", customer: "Customer details", name: "Name", phone: "Phone", city: "City",
       address: "Address", thanks: "Thank you!", product: "Product" },
@@ -118,6 +145,18 @@ viewDescription: "عرض الوصف", quickView: "نظرة سريعة", wishlist
     giftTitle: "جاهزة للإهداء", giftText: "تصل كل حافظة في علبة تقديمها، مع كيس حماية وبطاقة أصالة بأسلوب شانيل.",
     marquee: ["حافظات بطاقات مبطّنة", "اطلب عبر واتساب", "العلبة مرفقة", "لمسات ذهبية"], wishlistToast: "تمت الإضافة إلى المفضلة",
     description: "الوصف", discover: "اكتشف",
+    cardholdersLabel: "حافظات البطاقات", bagsLabel: "حقائب نسائية", bagsIntro: "تشكيلة مختارة من التصاميم التي ترافق كل لحظة.",
+    faqNav: "الأسئلة الشائعة", faqTitle: "الأسئلة الشائعة", faqIntro: "كل ما تحتاجين إلى معرفته قبل اختيار قطعة ORLEVAN.",
+    contactPageTitle: "تواصلي مع ORLEVAN", contactPageIntro: "فريقنا هنا لمساعدتك في اختيار قطعتك القادمة.", emailLabel: "البريد الإلكتروني", supportText: "لأي سؤال، اكتبي إلينا مباشرة.",
+    faqItems: [
+      { question: "كيف يمكنني تقديم طلب؟", answer: "يُستكمل من طرف ORLEVAN." },
+      { question: "هل توفرون التوصيل في جميع أنحاء المغرب؟", answer: "يُستكمل من طرف ORLEVAN." },
+      { question: "كيف أطلب عبر واتساب؟", answer: "أضيفي القطع إلى السلة، ثم افتحي الطلب الجاهز في واتساب وأرسليه إلى ORLEVAN." },
+      { question: "ما هي طرق الدفع المتاحة؟", answer: "يُستكمل من طرف ORLEVAN." },
+      { question: "كم تستغرق مدة التوصيل؟", answer: "يُستكمل من طرف ORLEVAN." },
+      { question: "هل يمكنني استبدال أو إرجاع المنتج؟", answer: "يُستكمل من طرف ORLEVAN." },
+      { question: "كيف يمكنني التواصل مع ORLEVAN؟", answer: "اكتبي إلى orlevanstore@gmail.com أو تواصلي معنا عبر واتساب." },
+    ],
     msg: { hello: "مرحبًا ORLEVAN، أود تقديم طلب:", order: "الطلب", color: "اللون", qty: "الكمية", unit: "سعر الوحدة",
       total: "مجموع الطلب", customer: "معلومات الزبون", name: "الاسم", phone: "الهاتف", city: "المدينة", address: "العنوان",
       thanks: "شكرًا!", product: "المنتج" },

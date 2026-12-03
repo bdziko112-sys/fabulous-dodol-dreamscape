@@ -1,5 +1,5 @@
 import { SOCIAL } from "@/lib/config";
-import { PRODUCTS } from "@/lib/products";
+import { CARDHOLDERS } from "@/lib/products";
 import { useShop } from "@/lib/shop";
 import { InstagramIcon } from "./icons";
 import { SocialLinks } from "./SocialLinks";
@@ -17,7 +17,7 @@ export function FollowSection() {
         <SocialLinks size="lg" />
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
-        {PRODUCTS.map((p) => (
+        {CARDHOLDERS.map((p) => (
           <a key={p.id} href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden rounded-lg">
             <img src={p.img} alt={t.colorsText[p.id].name} loading="lazy" className="aspect-square w-full object-cover transition duration-500 group-hover:scale-110" />
             <span className="absolute inset-0 grid place-items-center bg-ink/50 text-ink-foreground opacity-0 transition group-hover:opacity-100">

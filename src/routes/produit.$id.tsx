@@ -4,20 +4,21 @@ import { useEffect, useState } from "react";
 import { AddButton } from "@/components/shop/AddButton";
 import { WhatsAppIcon } from "@/components/shop/icons";
 import { WishButton } from "@/components/shop/WishButton";
-import { PACKAGING_INCLUDED, PRICE } from "@/lib/config";
 import { DICT, MAD } from "@/lib/i18n";
-import { isColorId, PRODUCTS } from "@/lib/products";
+import { getProductCopy, isProductId, PRODUCTS } from "@/lib/products";
 import { useShop } from "@/lib/shop";
 import { buildOrderMessage, whatsappUrl } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/produit/$id")({
   loader: ({ params }) => {
-    if (!isColorId(params.id)) throw notFound();
+    if (!isProductId(params.id)) throw notFound();
     return { id: params.id };
   },
   head: ({ loaderData }) => {
-    const name = loaderData ? `Porte-cartes matelassé ${DICT.fr.colorsText[loaderData.id].name}` : "Produit indisponible";
-    const desc = loaderData ? `${DICT.fr.colorsText[loaderData.id].desc} 250 MAD, livré avec dust bag et coffret.` : "Orlevan";
+    const product = loaderData ? PRODUCTS.find((item) => item.id === loaderData.id) : undefined;
+    const copy = product ? getProductCopy(product, "fr", DICT.fr) : undefined;
+    const name = copy?.name ?? "Produit indisponible";
+    const desc = copy ? `${copy.shortDesc} ${product?.price} MAD.` : "Orlevan";
     return { meta: [
       { title: `${name} — Orlevan` }, { name: "description", content: desc },
       { property: "og:title", content: `${name} — Orlevan` }, { property: "og:description", content: desc },
@@ -33,37 +34,57 @@ function ProductPage() {
   const { t, lang } = useShop();
   const [qty, setQty] = useState(1);
   const [desc, setDesc] = useState(false);
+  const [activeImage, setActiveImage] = useState(0);
   const p = PRODUCTS.find((x) => x.id === id)!;
-  const color = t.colorsText[id];
+  const copy = getProductCopy(p, lang, t);
   const cur = MAD[lang];
+  useEffect(() => { setActiveImage(0); }, [id]);
   useEffect(() => {
     if (!desc) return;
-    const k = (e: KeyboardEvent) => e.key === "Escape" && setDesc(false);
-    window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setDesc(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [desc]);
+  const related = PRODUCTS.filter((item) => item.categoryId === p.categoryId);
   return (
     <main className="mx-auto max-w-7xl px-5 py-8 md:py-12">
       <Link to="/" className="text-xs uppercase tracking-[0.25em] text-muted-foreground hover:text-foreground">{t.back}</Link>
       <div className="mt-6 grid gap-10 md:grid-cols-[1.2fr_1fr] md:gap-16">
-        <div className="relative overflow-hidden bg-muted">
-          <img key={id} src={p.img} alt={`${t.productName} — ${color.name}`} className="animate-fade-up aspect-[4/5] w-full object-cover" />
-          <WishButton id={id} className="absolute end-4 top-4" />
+        <div>
+          <div className="relative overflow-hidden bg-muted">
+            <img key={`${id}-${activeImage}`} src={p.images[activeImage]} alt={`${copy.name} — ${activeImage + 1}`} className={`animate-fade-up w-full object-cover ${p.type === "handbag" ? "aspect-[4/3]" : "aspect-[4/5]"}`} />
+            <WishButton id={id} className="absolute end-4 top-4" />
+          </div>
+          {p.images.length > 1 && (
+            <div className="mt-3 grid grid-cols-3 gap-3">
+              {p.images.map((image, index) => (
+                <button key={image} onClick={() => setActiveImage(index)} aria-label={`${copy.name} ${index + 1}`} aria-pressed={activeImage === index}
+                  className={`overflow-hidden border transition ${activeImage === index ? "border-foreground" : "border-transparent opacity-65 hover:opacity-100"}`}>
+                  <img src={image} alt="" className="aspect-[4/3] w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <div className="md:sticky md:top-28 md:self-start">
-          <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">{t.productName}</p>
-          <h1 className="mt-3 font-display text-5xl md:text-6xl">{color.name}</h1>
-          <p className="mt-4 text-2xl">{PRICE} {cur}</p>
+          <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">{copy.category}</p>
+          <h1 className="mt-3 font-display text-5xl md:text-6xl">{copy.name}</h1>
+          <p className="mt-4 text-2xl">{p.price} {cur}</p>
 
-          <h2 className="mt-8 text-xs uppercase tracking-[0.25em]">{t.colors} — <span className="text-muted-foreground">{color.name}</span></h2>
-          <div className="mt-3 flex gap-2">
-            {PRODUCTS.map((o) => (
-              <Link key={o.id} to="/produit/$id" params={{ id: o.id }} aria-label={t.colorsText[o.id].name} title={t.colorsText[o.id].name}
-                className={`h-16 w-13 overflow-hidden border-2 transition hover:-translate-y-1 ${o.id === id ? "border-foreground" : "border-transparent opacity-60 hover:opacity-100"}`}>
-                <img src={o.img} alt="" className="h-full w-full object-cover" />
-              </Link>
-            ))}
-          </div>
+          {p.type === "cardholder" && (
+            <>
+              <h2 className="mt-8 text-xs uppercase tracking-[0.25em]">{t.colors} — <span className="text-muted-foreground">{copy.name}</span></h2>
+              <div className="mt-3 flex gap-2">
+                {related.map((option) => {
+                  const optionCopy = getProductCopy(option, lang, t);
+                  return <Link key={option.id} to="/produit/$id" params={{ id: option.id }} aria-label={optionCopy.name} title={optionCopy.name}
+                    className={`h-16 w-13 overflow-hidden border-2 transition hover:-translate-y-1 ${option.id === id ? "border-foreground" : "border-transparent opacity-60 hover:opacity-100"}`}>
+                    <img src={option.img} alt="" className="h-full w-full object-cover" />
+                  </Link>;
+                })}
+              </div>
+            </>
+          )}
 
           <div className="mt-8 flex items-center gap-4">
             <span className="text-xs uppercase tracking-[0.25em]">{t.qty}</span>
@@ -87,7 +108,6 @@ function ProductPage() {
         </div>
       </div>
 
-      {/* Description panel */}
       <div className={`fixed inset-0 z-50 transition ${desc ? "visible" : "invisible"}`} aria-hidden={!desc}>
         <div onClick={() => setDesc(false)} className={`absolute inset-0 bg-ink/50 transition-opacity duration-500 ${desc ? "opacity-100" : "opacity-0"}`} />
         <section role="dialog" aria-modal="true" aria-label={t.description}
@@ -96,25 +116,16 @@ function ProductPage() {
             <h2 className="font-display text-3xl">{t.description}</h2>
             <button onClick={() => setDesc(false)} aria-label={t.close} className="grid h-10 w-10 place-items-center rounded-full border border-border transition hover:rotate-90 hover:bg-muted"><X className="h-5 w-5" /></button>
           </div>
-          <p className="mt-5 leading-relaxed text-muted-foreground">{t.longDesc}</p>
-          <p className="mt-3 leading-relaxed">{color.desc}</p>
-          {PACKAGING_INCLUDED && (
-            <div className="mt-8">
-              <h3 className="text-xs uppercase tracking-[0.25em]">{t.packaging}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{t.packagingIntro}</p>
-              <ul className="mt-2 space-y-1.5 text-sm">{t.packItems.map((i) => <li key={i} className="flex gap-2"><span className="text-accent">✦</span>{i}</li>)}</ul>
-              <p className="mt-2 text-xs text-muted-foreground">{t.packNote}</p>
-            </div>
-          )}
+          <p className="mt-5 leading-relaxed text-muted-foreground">{copy.longDesc}</p>
+          <p className="mt-3 leading-relaxed">{copy.shortDesc}</p>
           <div className="mt-8">
-            <h3 className="text-xs uppercase tracking-[0.25em]">{t.colorOptions}</h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              {PRODUCTS.map((o) => <li key={o.id}><span className="font-medium">{t.colorsText[o.id].name}</span> — <span className="text-muted-foreground">{t.colorsText[o.id].desc}</span></li>)}
-            </ul>
+            <h3 className="text-xs uppercase tracking-[0.25em]">{copy.packagingTitle}</h3>
+            <p className="mt-2 text-sm text-muted-foreground">{copy.packagingIntro}</p>
+            <ul className="mt-2 space-y-1.5 text-sm">{copy.packagingItems.map((item) => <li key={item} className="flex gap-2"><span className="text-accent">✦</span>{item}</li>)}</ul>
           </div>
           <div className="mt-8">
             <h3 className="text-xs uppercase tracking-[0.25em]">{t.details}</h3>
-            <ul className="mt-3 flex flex-wrap gap-2 text-sm">{t.detailItems.map((d) => <li key={d} className="border border-border px-3 py-1">{d}</li>)}</ul>
+            <ul className="mt-3 flex flex-wrap gap-2 text-sm">{copy.details.map((detail) => <li key={detail} className="border border-border px-3 py-1">{detail}</li>)}</ul>
           </div>
         </section>
       </div>

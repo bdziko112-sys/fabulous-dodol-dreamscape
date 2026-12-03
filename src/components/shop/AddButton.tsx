@@ -1,9 +1,9 @@
 import { Check, Loader2 } from "lucide-react";
 import { useState } from "react";
-import type { ColorId } from "@/lib/products";
+import type { ProductId } from "@/lib/products";
 import { useShop } from "@/lib/shop";
 
-export function AddButton({ id, qty = 1, className = "", onDone }: { id: ColorId; qty?: number; className?: string; onDone?: () => void }) {
+export function AddButton({ id, qty = 1, className = "", onDone }: { id: ProductId; qty?: number; className?: string; onDone?: () => void }) {
   const { t, addToCart } = useShop();
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   return (

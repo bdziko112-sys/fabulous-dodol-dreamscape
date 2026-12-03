@@ -1,8 +1,8 @@
 import { Heart } from "lucide-react";
-import type { ColorId } from "@/lib/products";
+import type { ProductId } from "@/lib/products";
 import { useShop } from "@/lib/shop";
 
-export function WishButton({ id, className = "" }: { id: ColorId; className?: string }) {
+export function WishButton({ id, className = "" }: { id: ProductId; className?: string }) {
   const { t, wishlist, toggleWish } = useShop();
   const on = wishlist.includes(id);
   return (

@@ -1,6 +1,7 @@
 // Edit these to change contact details across the whole site.
 export const WHATSAPP_NUMBER = "212771740844"; // country code, digits only
 export const WHATSAPP_DISPLAY = "+212 771-740844";
+export const STORE_EMAIL = "orlevanstore@gmail.com";
 export const SOCIAL = {
   instagram: "https://www.instagram.com/orlevan_shop",
   instagramHandle: "@orlevan_shop",
