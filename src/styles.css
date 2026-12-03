@@ -108,3 +108,6 @@
     font-family: var(--font-sans);
   }
 }
+
+html[dir="rtl"] body { font-family: "Tajawal", var(--font-sans); }
+html[dir="rtl"] .tracking-tight, html[dir="rtl"] .tracking-widest { letter-spacing: 0; }

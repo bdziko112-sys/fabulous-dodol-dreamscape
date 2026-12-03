@@ -1,0 +1,112 @@
+import type { ColorId } from "./products";
+
+export type Lang = "fr" | "en" | "ar";
+export const LANGS: { id: Lang; label: string }[] = [
+  { id: "fr", label: "FR" },
+  { id: "en", label: "EN" },
+  { id: "ar", label: "ع" },
+];
+
+type ColorText = { name: string; desc: string };
+type Dict = {
+  category: string; productName: string; tagline: string; heroSub: string; shopNow: string;
+  collection: string; shortDesc: string; longDesc: string; addToCart: string; added: string;
+  orderWhatsapp: string; cart: string; yourCart: string; empty: string; subtotal: string; total: string;
+  close: string; removeOne: string; addOne: string; qty: string; colors: string; colorOptions: string;
+  packaging: string; packagingIntro: string; packItems: string[]; packNote: string; details: string;
+  detailItems: string[]; customerInfo: string; optional: string; name: string; phone: string; city: string;
+  address: string; checkoutNote: string; follow: string; followSub: string; footerTag: string; contact: string;
+  rights: string; back: string; viewProduct: string; notFound: string; chatWhatsapp: string; addedToast: string;
+  msg: { hello: string; order: string; color: string; qty: string; unit: string; total: string; customer: string;
+    name: string; phone: string; city: string; address: string; thanks: string; product: string };
+  colorsText: Record<ColorId, ColorText>;
+};
+
+export const DICT: Record<Lang, Dict> = {
+  fr: {
+    category: "Porte-cartes", productName: "Porte-cartes matelassé", tagline: "Le luxe discret, au quotidien.",
+    heroSub: "Porte-cartes matelassés aux finitions dorées, livrés dans leur coffret.", shopNow: "Découvrir la collection",
+    collection: "La collection", shortDesc: "Portefeuille compact matelassé avec rabat à pression.",
+    longDesc: "Un porte-cartes compact au cuir matelassé, fermé par un rabat à pression orné de détails dorés. Pensé pour l'essentiel : cartes, billets pliés, élégance sans effort.",
+    addToCart: "Ajouter au panier", added: "Ajouté", orderWhatsapp: "Commander via WhatsApp", cart: "Panier",
+    yourCart: "Votre panier", empty: "Votre panier est vide. Ajoutez un produit pour commencer.", subtotal: "Sous-total",
+    total: "Total", close: "Fermer", removeOne: "Retirer un", addOne: "Ajouter un", qty: "Quantité", colors: "Couleur",
+    colorOptions: "Coloris disponibles", packaging: "Coffret & détails", packagingIntro: "Chaque porte-cartes est présenté avec :",
+    packItems: ["Un dust bag de protection", "Une carte d'authenticité style Chanel", "Une boîte de présentation style Chanel"],
+    packNote: "Accessoires d'inspiration Chanel, sans affiliation avec la marque.", details: "Détails",
+    detailItems: ["Cuir matelassé", "Rabat à pression", "Détails dorés", "Format compact"],
+    customerInfo: "Vos informations", optional: "facultatif", name: "Nom complet", phone: "Téléphone", city: "Ville",
+    address: "Adresse de livraison", checkoutNote: "WhatsApp s'ouvrira avec votre commande prête. Vous l'envoyez vous-même.",
+    follow: "Suivez ORLEVAN", followSub: "Nouveautés, coulisses et inspirations sur nos réseaux.",
+    footerTag: "Le luxe discret, au quotidien.", contact: "Contact", rights: "Tous droits réservés.", back: "← Retour",
+    viewProduct: "Voir le produit", notFound: "Produit introuvable.", chatWhatsapp: "Discuter sur WhatsApp",
+    addedToast: "Ajouté au panier",
+    msg: { hello: "Bonjour ORLEVAN, je souhaite passer commande :", order: "Commande", color: "Couleur", qty: "Quantité",
+      unit: "Prix unitaire", total: "Total de la commande", customer: "Informations client", name: "Nom", phone: "Téléphone",
+      city: "Ville", address: "Adresse", thanks: "Merci !", product: "Produit" },
+    colorsText: {
+      rose: { name: "Rose", desc: "Un rose poudré tout en douceur, rehaussé de détails dorés délicats." },
+      beige: { name: "Beige", desc: "Un beige sophistiqué aux accents dorés raffinés." },
+      noir: { name: "Noir", desc: "Un noir intemporel sublimé par d'élégants détails dorés." },
+      camel: { name: "Camel", desc: "Un camel chaleureux, relevé de finitions dorées." },
+      bordeaux: { name: "Bordeaux", desc: "Un bordeaux profond aux reflets riches et détails dorés." },
+    },
+  },
+  en: {
+    category: "Card holders", productName: "Quilted card holder", tagline: "Understated luxury, every day.",
+    heroSub: "Quilted card holders with gold-toned details, delivered in their gift box.", shopNow: "Explore the collection",
+    collection: "The collection", shortDesc: "Compact quilted wallet with a snap flap.",
+    longDesc: "A compact quilted card holder closed by a snap flap with gold-toned details. Made for the essentials: cards, folded notes, effortless elegance.",
+    addToCart: "Add to cart", added: "Added", orderWhatsapp: "Order via WhatsApp", cart: "Cart", yourCart: "Your cart",
+    empty: "Your cart is empty. Add a product to get started.", subtotal: "Subtotal", total: "Total", close: "Close",
+    removeOne: "Remove one", addOne: "Add one", qty: "Quantity", colors: "Color", colorOptions: "Available colors",
+    packaging: "Packaging & details", packagingIntro: "Each card holder comes presented with:",
+    packItems: ["A protective dust bag", "A Chanel-style authenticity card", "A Chanel-style presentation box"],
+    packNote: "Chanel-inspired accessories, not affiliated with the brand.", details: "Details",
+    detailItems: ["Quilted leather", "Snap flap", "Gold-toned details", "Compact size"],
+    customerInfo: "Your details", optional: "optional", name: "Full name", phone: "Phone", city: "City",
+    address: "Delivery address", checkoutNote: "WhatsApp will open with your order ready. You send it yourself.",
+    follow: "Follow ORLEVAN", followSub: "New arrivals, behind the scenes and inspiration on our socials.",
+    footerTag: "Understated luxury, every day.", contact: "Contact", rights: "All rights reserved.", back: "← Back",
+    viewProduct: "View product", notFound: "Product not found.", chatWhatsapp: "Chat on WhatsApp", addedToast: "Added to cart",
+    msg: { hello: "Hello ORLEVAN, I would like to place an order:", order: "Order", color: "Color", qty: "Quantity",
+      unit: "Unit price", total: "Order total", customer: "Customer details", name: "Name", phone: "Phone", city: "City",
+      address: "Address", thanks: "Thank you!", product: "Product" },
+    colorsText: {
+      rose: { name: "Pink", desc: "A soft powder pink finish with delicate gold-toned details." },
+      beige: { name: "Beige", desc: "A sophisticated beige finish with refined gold-toned accents." },
+      noir: { name: "Black", desc: "A timeless black finish complemented by elegant gold-toned details." },
+      camel: { name: "Camel", desc: "A warm camel finish lifted by gold-toned hardware." },
+      bordeaux: { name: "Burgundy", desc: "A deep burgundy finish with rich tones and gold-toned details." },
+    },
+  },
+  ar: {
+    category: "حافظات البطاقات", productName: "حافظة بطاقات مبطّنة", tagline: "فخامة هادئة، كل يوم.",
+    heroSub: "حافظات بطاقات مبطّنة بلمسات ذهبية، تُسلَّم في علبتها الأنيقة.", shopNow: "اكتشفي المجموعة",
+    collection: "المجموعة", shortDesc: "محفظة صغيرة مبطّنة بغطاء بكبسة.",
+    longDesc: "حافظة بطاقات صغيرة من الجلد المبطّن، تُغلق بغطاء بكبسة مزيّن بتفاصيل ذهبية. صُمّمت للأساسيات: البطاقات، الأوراق النقدية المطوية، وأناقة بلا عناء.",
+    addToCart: "أضف إلى السلة", added: "تمت الإضافة", orderWhatsapp: "اطلب عبر واتساب", cart: "السلة", yourCart: "سلتك",
+    empty: "سلتك فارغة. أضف منتجًا للبدء.", subtotal: "المجموع الفرعي", total: "المجموع", close: "إغلاق",
+    removeOne: "إزالة واحد", addOne: "إضافة واحد", qty: "الكمية", colors: "اللون", colorOptions: "الألوان المتوفرة",
+    packaging: "التغليف والتفاصيل", packagingIntro: "تُقدَّم كل حافظة مع:",
+    packItems: ["كيس حماية من القماش", "بطاقة أصالة بأسلوب شانيل", "علبة تقديم بأسلوب شانيل"],
+    packNote: "إكسسوارات مستوحاة من شانيل، دون أي انتماء للعلامة.", details: "التفاصيل",
+    detailItems: ["جلد مبطّن", "غطاء بكبسة", "تفاصيل ذهبية", "حجم صغير"],
+    customerInfo: "معلوماتك", optional: "اختياري", name: "الاسم الكامل", phone: "الهاتف", city: "المدينة",
+    address: "عنوان التوصيل", checkoutNote: "سيفتح واتساب ورسالة طلبك جاهزة. أنت من يرسلها.",
+    follow: "تابعوا ORLEVAN", followSub: "الجديد وكواليس العمل والإلهام على حساباتنا.",
+    footerTag: "فخامة هادئة، كل يوم.", contact: "تواصل", rights: "جميع الحقوق محفوظة.", back: "→ رجوع",
+    viewProduct: "عرض المنتج", notFound: "المنتج غير موجود.", chatWhatsapp: "تحدث معنا على واتساب", addedToast: "تمت الإضافة إلى السلة",
+    msg: { hello: "مرحبًا ORLEVAN، أود تقديم طلب:", order: "الطلب", color: "اللون", qty: "الكمية", unit: "سعر الوحدة",
+      total: "مجموع الطلب", customer: "معلومات الزبون", name: "الاسم", phone: "الهاتف", city: "المدينة", address: "العنوان",
+      thanks: "شكرًا!", product: "المنتج" },
+    colorsText: {
+      rose: { name: "وردي", desc: "لون وردي ناعم بلمسات ذهبية رقيقة." },
+      beige: { name: "بيج", desc: "لون بيج راقٍ بلمسات ذهبية أنيقة." },
+      noir: { name: "أسود", desc: "لون أسود خالد تكمّله تفاصيل ذهبية أنيقة." },
+      camel: { name: "كاميل", desc: "لون كاميل دافئ بتشطيبات ذهبية." },
+      bordeaux: { name: "عنابي", desc: "لون عنابي عميق بتفاصيل ذهبية فاخرة." },
+    },
+  },
+};
+export const MAD: Record<Lang, string> = { fr: "MAD", en: "MAD", ar: "درهم" };
