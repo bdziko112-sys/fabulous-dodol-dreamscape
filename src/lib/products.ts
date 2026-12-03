@@ -44,34 +44,34 @@ export const CARDHOLDERS: Product[] = [
 
 const celineCopy: Record<Lang, ProductCopy> = {
   fr: {
-    name: "Celine Triomphe en cuir de veau brillant",
+    name: "Celine Triomphe à finition brillante",
     category: "Sacs pour femme",
     shortDesc: "Un sac à main noir à l'allure sculpturale, signé par l'iconique fermoir Triomphe doré.",
-    longDesc: "Le Celine Triomphe en cuir de veau brillant conjugue une silhouette nette et une présence intemporelle. Son noir profond et son fermoir doré composent une pièce élégante, pensée pour accompagner les instants qui comptent.",
+    longDesc: "Le Celine Triomphe à finition brillante conjugue une silhouette nette et une présence intemporelle. Son noir profond et son fermoir doré composent une pièce élégante, pensée pour accompagner les instants qui comptent.",
     packagingTitle: "Emballage & accessoires",
     packagingIntro: "Votre sac est présenté avec :",
     packagingItems: ["Un dust bag Celine", "Une carte de présentation Celine", "Une boîte de présentation Celine"],
-    details: ["Cuir de veau brillant", "Fermoir Triomphe doré", "Coloris noir"],
+    details: ["Finition brillante", "Fermoir Triomphe doré", "Coloris noir"],
   },
   en: {
-    name: "Celine Triomphe in Shiny Calfskin",
+    name: "Celine Triomphe in a Shiny Finish",
     category: "Women's Bags",
     shortDesc: "A sculptural black handbag finished with the iconic gold-toned Triomphe clasp.",
-    longDesc: "The Celine Triomphe in Shiny Calfskin pairs a clean silhouette with timeless presence. Its deep black finish and gold-toned clasp create an elegant piece made for the moments that matter.",
+    longDesc: "The Celine Triomphe in a shiny finish pairs a clean silhouette with timeless presence. Its deep black finish and gold-toned clasp create an elegant piece made for the moments that matter.",
     packagingTitle: "Packaging & Accessories",
     packagingIntro: "Your handbag is presented with:",
     packagingItems: ["A Celine dust bag", "A Celine presentation card", "A Celine presentation box"],
-    details: ["Shiny calfskin", "Gold-toned Triomphe clasp", "Black finish"],
+    details: ["Shiny finish", "Gold-toned Triomphe clasp", "Black finish"],
   },
   ar: {
-    name: "حقيبة Celine Triomphe من جلد العجل اللامع",
+    name: "حقيبة Celine Triomphe بتشطيب لامع",
     category: "حقائب نسائية",
     shortDesc: "حقيبة يد سوداء بتصميم منحوت، تزيّنها إبزيمة Triomphe الذهبية الأيقونية.",
-    longDesc: "تجمع حقيبة Celine Triomphe من جلد العجل اللامع بين الخطوط النقية والحضور الخالد. يلتقي لونها الأسود العميق مع الإبزيمة الذهبية لتمنحك قطعة أنيقة ترافق اللحظات المهمة.",
+    longDesc: "تجمع حقيبة Celine Triomphe بتشطيب لامع بين الخطوط النقية والحضور الخالد. يلتقي لونها الأسود العميق مع الإبزيمة الذهبية لتمنحك قطعة أنيقة ترافق اللحظات المهمة.",
     packagingTitle: "التغليف والإكسسوارات",
     packagingIntro: "تُقدّم حقيبتك مع:",
     packagingItems: ["كيس غبار من Celine", "بطاقة تقديم من Celine", "علبة تقديم من Celine"],
-    details: ["جلد عجل لامع", "إبزيمة Triomphe ذهبية", "لون أسود"],
+    details: ["تشطيب لامع", "إبزيمة Triomphe ذهبية", "لون أسود"],
   },
 };
 
