@@ -33,3 +33,5 @@ use the editor.
 - Shop state (cart, language) lives in `src/lib/shop.tsx` context mounted in `__root`; why: header, cart and product pages share it.
 - All visible text comes from `src/lib/i18n.ts` (fr/en/ar); why: every string must switch language, Arabic switches the page to RTL.
 - Contact numbers and social links live only in `src/lib/config.ts`; why: one place to edit them.
+- Price lives only in `PRICE` in `src/lib/config.ts`; why: one value feeds cards, pages, cart and WhatsApp, ready for a future admin editor.
+- Motion uses CSS classes in `src/styles.css` plus `Reveal`/`useParallax`; never put transforms on wrappers around fixed overlays (they trap z-index); why: keeps the site light and respects reduced motion.

@@ -1,11 +1,15 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { toast } from "sonner";
 import { DICT, type Lang } from "./i18n";
 import type { ColorId } from "./products";
 
 type Shop = {
   lang: Lang; setLang: (l: Lang) => void; t: (typeof DICT)["fr"];
   cart: Partial<Record<ColorId, number>>; change: (id: ColorId, d: number) => void; count: number;
+  addToCart: (id: ColorId, qty?: number) => Promise<void>;
   open: boolean; setOpen: (o: boolean) => void;
+  wishlist: ColorId[]; toggleWish: (id: ColorId) => void;
+  quickView: ColorId | null; setQuickView: (id: ColorId | null) => void;
 };
 const Ctx = createContext<Shop | null>(null);
 
@@ -13,9 +17,12 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("fr");
   const [cart, setCart] = useState<Partial<Record<ColorId, number>>>({});
   const [open, setOpen] = useState(false);
+  const [wishlist, setWishlist] = useState<ColorId[]>([]);
+  const [quickView, setQuickView] = useState<ColorId | null>(null);
   useEffect(() => {
     const saved = localStorage.getItem("orlevan-lang");
     if (saved === "en" || saved === "ar" || saved === "fr") setLangState(saved);
+    try { setWishlist(JSON.parse(localStorage.getItem("orlevan-wishlist") ?? "[]")); } catch { /* ignore */ }
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -29,8 +36,26 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       if (!n) delete next[id];
       return next;
     });
+  const t = DICT[lang];
+  const addToCart = async (id: ColorId, qty = 1) => {
+    await new Promise((r) => setTimeout(r, 450));
+    change(id, qty);
+    toast.success(t.addedToast, { description: `${t.productName} — ${t.colorsText[id].name} × ${qty}` });
+  };
+  const toggleWish = (id: ColorId) =>
+    setWishlist((w) => {
+      const has = w.includes(id);
+      const next = has ? w.filter((x) => x !== id) : [...w, id];
+      localStorage.setItem("orlevan-wishlist", JSON.stringify(next));
+      if (!has) toast(t.wishlistToast, { description: t.colorsText[id].name });
+      return next;
+    });
   const count = Object.values(cart).reduce((a, b) => a + (b ?? 0), 0);
-  return <Ctx.Provider value={{ lang, setLang, t: DICT[lang], cart, change, count, open, setOpen }}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={{ lang, setLang, t, cart, change, count, addToCart, open, setOpen, wishlist, toggleWish, quickView, setQuickView }}>
+      {children}
+    </Ctx.Provider>
+  );
 }
 export function useShop() {
   const s = useContext(Ctx);

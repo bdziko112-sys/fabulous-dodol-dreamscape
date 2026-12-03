@@ -15,6 +15,10 @@ import { SiteHeader } from "@/components/shop/SiteHeader";
 import { SiteFooter } from "@/components/shop/SiteFooter";
 import { CartDrawer } from "@/components/shop/CartDrawer";
 import { WhatsAppFloat } from "@/components/shop/WhatsAppFloat";
+import { Loader } from "@/components/shop/Loader";
+import { QuickView } from "@/components/shop/QuickView";
+import { Toaster } from "@/components/ui/sonner";
+import { useLocation } from "@tanstack/react-router";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -97,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Tajawal:wght@400;500;700;800&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&family=Tajawal:wght@400;500;700&family=Amiri:wght@400;700&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -130,12 +134,25 @@ function RootComponent() {
       <ShopProvider>
         <div className="min-h-screen bg-background text-foreground">
           <SiteHeader />
-          <Outlet />
+          <PageTransition />
           <SiteFooter />
           <CartDrawer />
           <WhatsAppFloat />
+          <QuickView />
+          <Toaster position="top-center" />
+          <Loader />
         </div>
       </ShopProvider>
     </QueryClientProvider>
+  );
+}
+
+function PageTransition() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [pathname]);
+  return (
+    <div key={pathname} className="animate-page">
+      <Outlet />
+    </div>
   );
 }

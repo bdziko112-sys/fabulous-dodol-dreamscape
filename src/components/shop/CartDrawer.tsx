@@ -15,20 +15,20 @@ export function CartDrawer() {
   const field = (k: keyof Customer, label: string, type = "text") => (
     <input type={type} placeholder={`${label} (${t.optional})`} value={c[k] ?? ""}
       onChange={(e) => setC({ ...c, [k]: e.target.value })}
-      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
+      className="w-full border-b border-input bg-transparent px-1 py-2 outline-none transition focus:border-foreground text-sm" />
   );
   return (
     <>
-      {open && <div className="fixed inset-0 z-20 bg-background/70" onClick={() => setOpen(false)} />}
-      <aside aria-hidden={!open} className={`fixed inset-y-0 end-0 z-30 flex w-full max-w-[400px] flex-col border-s border-border bg-card p-5 transition-transform ${open ? "translate-x-0" : "ltr:translate-x-full rtl:-translate-x-full"}`}>
+      <div onClick={() => setOpen(false)} className={`fixed inset-0 z-40 bg-ink/50 transition-opacity duration-500 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`} />
+      <aside aria-hidden={!open} className={`fixed inset-y-0 end-0 z-50 flex w-full max-w-[420px] flex-col bg-background p-6 shadow-luxe transition-transform duration-500 ease-out ${open ? "translate-x-0" : "ltr:translate-x-full rtl:-translate-x-full"}`}>
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-bold">{t.yourCart}</h2>
+          <h2 className="font-display text-3xl">{t.yourCart}</h2>
           <button onClick={() => setOpen(false)} aria-label={t.close} className="text-2xl text-muted-foreground">×</button>
         </div>
         <div className="flex-1 space-y-3 overflow-auto">
           {count === 0 && <p className="text-muted-foreground">{t.empty}</p>}
           {items.map((p) => (
-            <div key={p.id} className="flex items-center gap-3 border-b border-border pb-3">
+            <div key={p.id} className="animate-fade-up flex items-center gap-3 border-b border-border pb-3">
               <img src={p.img} alt="" className="h-16 w-12 rounded object-cover" />
               <div className="flex-1">
                 <div className="font-medium">{t.productName} — {t.colorsText[p.id].name}</div>
@@ -52,11 +52,11 @@ export function CartDrawer() {
           <div className="mb-3 flex justify-between font-semibold"><span>{t.subtotal}</span><span>{count * PRICE} {cur}</span></div>
           {count > 0 ? (
             <a href={href} target="_blank" rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 font-semibold text-primary-foreground">
+              className="flex w-full items-center justify-center gap-2 bg-primary py-4 text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground transition hover:bg-accent hover:text-accent-foreground">
               <WhatsAppIcon className="h-5 w-5" />{t.orderWhatsapp}
             </a>
           ) : (
-            <button disabled className="w-full rounded-lg bg-primary py-3 font-semibold text-primary-foreground opacity-50">{t.orderWhatsapp}</button>
+            <button disabled className="w-full bg-primary py-4 text-xs uppercase tracking-[0.2em] text-primary-foreground opacity-50">{t.orderWhatsapp}</button>
           )}
           <p className="mt-2 text-center text-xs text-muted-foreground">{t.checkoutNote}</p>
         </div>

@@ -9,6 +9,6 @@ export const SOCIAL = {
   facebook: "", // empty = hidden until the real page link is provided
   whatsapp: `https://wa.me/212771740844`,
 };
-export const PRICE = 170;
+export const PRICE = 250;
 // Set to false if the dust bag, card and box are not included.
 export const PACKAGING_INCLUDED = true;
