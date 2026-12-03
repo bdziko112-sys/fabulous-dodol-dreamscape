@@ -71,7 +71,7 @@ function Index() {
           </div>
           <p className="text-muted-foreground">{t.colorsAvailable} · {PRICE} {MAD[lang]}</p>
         </Reveal>
-        <div className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3">
           {CARDHOLDERS.map((p, i) => (
             <Reveal key={p.id} delay={(i % 3) * 120}><ProductCard p={p} /></Reveal>
           ))}
