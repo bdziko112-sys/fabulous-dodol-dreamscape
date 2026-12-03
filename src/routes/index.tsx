@@ -5,6 +5,7 @@ import beige from "@/assets/beige.jpg";
 import noir from "@/assets/noir.jpg";
 import camel from "@/assets/camel.jpg";
 import bordeaux from "@/assets/bordeaux.jpg";
+import { StyleAdvisor } from "@/components/StyleAdvisor";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -75,6 +76,11 @@ function Index() {
             </article>
           ))}
         </section>
+        <StyleAdvisor
+          images={{ rose, beige, noir, camel, bordeaux }}
+          price={PRICE}
+          onAdd={(id) => { change(id, 1); setOpen(true); }}
+        />
       </main>
 
       {open && <div className="fixed inset-0 z-20 bg-background/70" onClick={() => setOpen(false)} />}
