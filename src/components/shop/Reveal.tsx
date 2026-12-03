@@ -22,12 +22,20 @@ export function useParallax(speed = 0.15) {
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        if (ref.current) ref.current.style.transform = `translate3d(0, ${window.scrollY * speed}px, 0) scale(1.08)`;
+        const el = ref.current;
+        if (!el) return;
+        // Bounded, viewport-relative shift: -1 when the element enters, +1 when it leaves.
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        const raw = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
+        const clamped = Math.max(-1, Math.min(1, raw));
+        el.style.transform = `translate3d(0, ${clamped * speed * 100}px, 0) scale(1.08)`;
       });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, [speed]);
   return ref;
 }

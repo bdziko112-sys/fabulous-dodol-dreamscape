@@ -111,9 +111,9 @@ function Index() {
       {/* Editorial split */}
       <section className="bg-ink text-ink-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
-          <div className="relative aspect-[4/5] overflow-hidden">
+          <div className="relative aspect-[4/3] overflow-hidden md:aspect-[4/5]">
             <div ref={editImg} className="absolute -inset-y-10 inset-x-0 will-change-transform">
-              <img src={camel.img} alt={t.colorsText.camel.name} loading="lazy" className="h-full w-full object-cover" />
+              <img src={camel.img} alt={t.colorsText.camel.name} loading="lazy" className="h-full w-full object-cover object-[50%_45%]" />
             </div>
           </div>
           <Reveal>
