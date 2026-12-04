@@ -95,7 +95,7 @@ export function getProductCopy(product: Product, lang: Lang, t: Dict): ProductCo
   if (product.copy) return product.copy[lang];
   const color = t.colorsText[product.id as ColorId];
   return {
-    name: color.name,
+    name: `${t.productName} — ${color.name}`,
     category: t.category,
     shortDesc: t.shortDesc,
     longDesc: t.longDesc,

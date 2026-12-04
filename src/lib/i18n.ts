@@ -30,7 +30,7 @@ export type Dict = {
 
 export const DICT: Record<Lang, Dict> = {
   fr: {
-    category: "Porte-cartes", productName: "Porte-cartes matelassé", tagline: "Le luxe discret, au quotidien.",
+    category: "Porte-cartes", productName: "Chanel Classic Small Flap Wallet", tagline: "Le luxe discret, au quotidien.",
     heroSub: "Porte-cartes matelassés aux finitions dorées, livrés dans leur coffret.", shopNow: "Découvrir la collection",
     collection: "La collection", shortDesc: "Portefeuille compact matelassé avec rabat à pression.",
     longDesc: "Un porte-cartes compact matelassé, fermé par un rabat à pression orné de détails dorés. Pensé pour l'essentiel : cartes, billets pliés, élégance sans effort.",
@@ -77,7 +77,7 @@ viewDescription: "Voir la description", quickView: "Aperçu rapide", wishlistAdd
     },
   },
   en: {
-    category: "Card holders", productName: "Quilted card holder", tagline: "Understated luxury, every day.",
+    category: "Card holders", productName: "Chanel Classic Small Flap Wallet", tagline: "Understated luxury, every day.",
     heroSub: "Quilted card holders with gold-toned details, delivered in their gift box.", shopNow: "Explore the collection",
     collection: "The collection", shortDesc: "Compact quilted wallet with a snap flap.",
     longDesc: "A compact quilted card holder closed by a snap flap with gold-toned details. Made for the essentials: cards, folded notes, effortless elegance.",
@@ -123,7 +123,7 @@ viewDescription: "View Description", quickView: "Quick view", wishlistAdd: "Add 
     },
   },
   ar: {
-    category: "حافظات البطاقات", productName: "حافظة بطاقات مبطّنة", tagline: "فخامة هادئة، كل يوم.",
+    category: "حافظات البطاقات", productName: "Chanel Classic Small Flap Wallet", tagline: "فخامة هادئة، كل يوم.",
     heroSub: "حافظات بطاقات مبطّنة بلمسات ذهبية، تُسلَّم في علبتها الأنيقة.", shopNow: "اكتشفي المجموعة",
     collection: "المجموعة", shortDesc: "محفظة صغيرة مبطّنة بغطاء بكبسة.",
     longDesc: "حافظة بطاقات صغيرة مبطّنة، تُغلق بغطاء بكبسة مزيّن بتفاصيل ذهبية. صُمّمت للأساسيات: البطاقات، الأوراق النقدية المطوية، وأناقة بلا عناء.",
