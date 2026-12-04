@@ -35,3 +35,4 @@ use the editor.
 - Contact numbers and social links live only in `src/lib/config.ts`; why: one place to edit them.
 - Price lives only in `PRICE` in `src/lib/config.ts`; why: one value feeds cards, pages, cart and WhatsApp, ready for a future admin editor.
 - Motion uses CSS classes in `src/styles.css` plus `Reveal`/`useParallax`; never put transforms on wrappers around fixed overlays (they trap z-index); why: keeps the site light and respects reduced motion.
+- The homepage groups cardholder variants in ChanelCollection; keep each variant's product ID for photos, cart, wishlist, quick view and product links so a color selection never changes what is purchased.

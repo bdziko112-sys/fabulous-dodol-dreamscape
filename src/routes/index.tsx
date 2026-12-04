@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChanelCollection } from "@/components/shop/ChanelCollection";
 import { FollowSection } from "@/components/shop/FollowSection";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { Reveal, useParallax } from "@/components/shop/Reveal";
@@ -71,11 +72,7 @@ function Index() {
           </div>
           <p className="text-muted-foreground">{t.colorsAvailable} · {PRICE} {MAD[lang]}</p>
         </Reveal>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3">
-          {CARDHOLDERS.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 3) * 120}><ProductCard p={p} /></Reveal>
-          ))}
-        </div>
+        <Reveal><ChanelCollection /></Reveal>
       </section>
 
       <section id="women-bags" className="border-y border-border bg-secondary/45">
