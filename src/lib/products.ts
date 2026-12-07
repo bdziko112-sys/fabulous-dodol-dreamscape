@@ -6,10 +6,14 @@ import bordeaux from "@/assets/bordeaux.jpg";
 import celineFront from "@/assets/b.jpg";
 import celineOpen from "@/assets/a.jpg";
 import celineStrap from "@/assets/Sans_titre.jpg";
+import lvMonogram from "@/assets/lv-alma-monogram.jpg.asset.json";
+import lvBeige from "@/assets/lv-alma-beige.jpg.asset.json";
+import lvDamier from "@/assets/lv-alma-damier.jpg.asset.json";
+import lvBrown from "@/assets/lv-alma-brown.jpg.asset.json";
 import type { Dict, Lang } from "./i18n";
 
 export type ColorId = "rose" | "beige" | "noir" | "camel" | "bordeaux";
-export type ProductId = ColorId | "celine-triomphe";
+export type ProductId = ColorId | "celine-triomphe" | "lv-alma-monogram" | "lv-alma-beige" | "lv-alma-damier" | "lv-alma-brown";
 export type ProductCategoryId = "cardholders" | "women-bags";
 export type ProductType = "cardholder" | "handbag";
 
@@ -75,6 +79,120 @@ const celineCopy: Record<Lang, ProductCopy> = {
   },
 };
 
+type LvText = { name: string; shortDesc: string; longDesc: string; details: string[] };
+
+const lvCopy = (fr: LvText, en: LvText, ar: LvText): Record<Lang, ProductCopy> => ({
+  fr: {
+    ...fr,
+    category: "Sacs pour femme",
+    packagingTitle: "Emballage & accessoires",
+    packagingIntro: "Votre sac est présenté avec :",
+    packagingItems: ["Un dust bag LV", "Une carte LV", "Une boîte LV"],
+  },
+  en: {
+    ...en,
+    category: "Women's Bags",
+    packagingTitle: "Packaging & Accessories",
+    packagingIntro: "Your handbag is presented with:",
+    packagingItems: ["An LV dust bag", "An LV card", "An LV box"],
+  },
+  ar: {
+    ...ar,
+    category: "حقائب نسائية",
+    packagingTitle: "التغليف والإكسسوارات",
+    packagingIntro: "تُقدّم حقيبتك مع:",
+    packagingItems: ["كيس غبار LV", "بطاقة LV", "علبة LV"],
+  },
+});
+
+const lvMonogramCopy = lvCopy(
+  {
+    name: "Louis Vuitton Alma BB Monogram Canvas",
+    shortDesc: "Un classique intemporel habillé de l'iconique toile Monogram LV.",
+    longDesc: "Un classique intemporel orné de l'iconique toile Monogram LV. Élégant, raffiné et parfait pour un luxe au quotidien. Livré avec un dust bag LV, une carte LV et une boîte LV.",
+    details: ["Toile Monogram LV", "Finitions dorées", "Bandoulière amovible"],
+  },
+  {
+    name: "Louis Vuitton Alma BB Monogram Canvas",
+    shortDesc: "A timeless classic featuring the iconic LV Monogram canvas.",
+    longDesc: "A timeless classic featuring the iconic LV Monogram canvas. Elegant, sophisticated, and perfect for everyday luxury. Comes with an LV dust bag, LV card, and LV box.",
+    details: ["LV Monogram canvas", "Gold-toned finishes", "Removable strap"],
+  },
+  {
+    name: "حقيبة Louis Vuitton Alma BB Monogram Canvas",
+    shortDesc: "قطعة كلاسيكية خالدة بقماش Monogram الأيقوني من LV.",
+    longDesc: "قطعة كلاسيكية خالدة تتزيّن بقماش Monogram الأيقوني من LV. أنيقة وراقية ومثالية لفخامة كل يوم. تأتي مع كيس غبار LV وبطاقة LV وعلبة LV.",
+    details: ["قماش Monogram من LV", "لمسات ذهبية", "حزام كتف قابل للفصل"],
+  },
+);
+
+const lvBeigeCopy = lvCopy(
+  {
+    name: "Louis Vuitton Alma BB Beige Monogram",
+    shortDesc: "Un modèle raffiné dans une superbe finition Monogram beige.",
+    longDesc: "Un modèle raffiné et élégant dans une superbe finition Monogram beige. L'alliance parfaite du style intemporel et de la sophistication. Livré avec un dust bag LV, une carte LV et une boîte LV.",
+    details: ["Finition Monogram beige", "Finitions dorées", "Bandoulière amovible"],
+  },
+  {
+    name: "Louis Vuitton Alma BB Beige Monogram",
+    shortDesc: "A refined design in a beautiful beige Monogram finish.",
+    longDesc: "A refined and elegant design in a beautiful beige Monogram finish. A perfect blend of timeless style and sophistication. Comes with an LV dust bag, LV card, and LV box.",
+    details: ["Beige Monogram finish", "Gold-toned finishes", "Removable strap"],
+  },
+  {
+    name: "حقيبة Louis Vuitton Alma BB Beige Monogram",
+    shortDesc: "تصميم راقٍ بتشطيب Monogram بيج جميل.",
+    longDesc: "تصميم راقٍ وأنيق بتشطيب Monogram بيج جميل. مزيج مثالي بين الأسلوب الخالد والرقي. تأتي مع كيس غبار LV وبطاقة LV وعلبة LV.",
+    details: ["تشطيب Monogram بيج", "لمسات ذهبية", "حزام كتف قابل للفصل"],
+  },
+);
+
+const lvDamierCopy = lvCopy(
+  {
+    name: "Louis Vuitton Alma BB Damier Ebene",
+    shortDesc: "Une pièce chic habillée de l'iconique toile à damier Damier Ebene.",
+    longDesc: "Une pièce chic et sophistiquée ornée de l'iconique toile à damier Damier Ebene, rehaussée d'élégants détails sombres. Un ajout intemporel à toute collection. Livré avec un dust bag LV, une carte LV et une boîte LV.",
+    details: ["Toile Damier Ebene", "Détails sombres", "Bandoulière amovible"],
+  },
+  {
+    name: "Louis Vuitton Alma BB Damier Ebene",
+    shortDesc: "A chic piece featuring the iconic Damier Ebene checkered canvas.",
+    longDesc: "A chic and sophisticated piece featuring the iconic Damier Ebene checkered canvas with elegant dark details. A timeless addition to any collection. Comes with an LV dust bag, LV card, and LV box.",
+    details: ["Damier Ebene canvas", "Dark details", "Removable strap"],
+  },
+  {
+    name: "حقيبة Louis Vuitton Alma BB Damier Ebene",
+    shortDesc: "قطعة أنيقة بقماش Damier Ebene الأيقوني ذي المربعات.",
+    longDesc: "قطعة أنيقة وراقية بقماش Damier Ebene الأيقوني ذي المربعات مع تفاصيل داكنة أنيقة. إضافة خالدة لأي مجموعة. تأتي مع كيس غبار LV وبطاقة LV وعلبة LV.",
+    details: ["قماش Damier Ebene", "تفاصيل داكنة", "حزام كتف قابل للفصل"],
+  },
+);
+
+const lvBrownCopy = lvCopy(
+  {
+    name: "Louis Vuitton Alma BB Monogram Canvas (Marron)",
+    shortDesc: "Une pièce de luxe intemporelle, entre élégance et sophistication.",
+    longDesc: "Une pièce de luxe intemporelle qui allie élégance et sophistication. Livrée avec un dust bag Louis Vuitton, une carte LV et une boîte LV pour une présentation complète.",
+    details: ["Toile Monogram marron", "Finitions dorées", "Bandoulière amovible"],
+  },
+  {
+    name: "Louis Vuitton Alma BB Monogram Canvas (Brown)",
+    shortDesc: "A timeless luxury piece combining elegance and sophistication.",
+    longDesc: "A timeless luxury piece combining elegance and sophistication. Comes complete with a Louis Vuitton dust bag, LV card, and LV box for a complete presentation.",
+    details: ["Brown Monogram canvas", "Gold-toned finishes", "Removable strap"],
+  },
+  {
+    name: "حقيبة Louis Vuitton Alma BB Monogram Canvas (بني)",
+    shortDesc: "قطعة فاخرة خالدة تجمع بين الأناقة والرقي.",
+    longDesc: "قطعة فاخرة خالدة تجمع بين الأناقة والرقي. تأتي مع كيس غبار Louis Vuitton وبطاقة LV وعلبة LV لتقديم متكامل.",
+    details: ["قماش Monogram بني", "لمسات ذهبية", "حزام كتف قابل للفصل"],
+  },
+);
+
+const lvBag = (id: ProductId, img: string, copy: Record<Lang, ProductCopy>): Product => ({
+  id, categoryId: "women-bags", type: "handbag", price: 500, img, images: [img], copy,
+});
+
 export const WOMEN_BAGS: Product[] = [
   {
     id: "celine-triomphe",
@@ -85,6 +203,10 @@ export const WOMEN_BAGS: Product[] = [
     images: [celineFront, celineOpen, celineStrap],
     copy: celineCopy,
   },
+  lvBag("lv-alma-monogram", lvMonogram.url, lvMonogramCopy),
+  lvBag("lv-alma-beige", lvBeige.url, lvBeigeCopy),
+  lvBag("lv-alma-damier", lvDamier.url, lvDamierCopy),
+  lvBag("lv-alma-brown", lvBrown.url, lvBrownCopy),
 ];
 
 export const PRODUCTS: Product[] = [...CARDHOLDERS, ...WOMEN_BAGS];
