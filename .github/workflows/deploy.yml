@@ -21,7 +21,7 @@ jobs:
       - run: npm install
       - run: grep -rl "<BrowserRouter>" src | xargs -r sed -i 's|<BrowserRouter>|<BrowserRouter basename={import.meta.env.BASE_URL}>|'
       - run: npm run build -- --base=/fabulous-dodol-dreamscape/
-      - run: cp dist/index.html dist/404.html
+      - run: ls -R dist | head -40; ls; cat package.json | head -30
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
