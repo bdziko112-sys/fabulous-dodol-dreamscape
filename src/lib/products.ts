@@ -10,10 +10,11 @@ import lvMonogram from "@/assets/lv-alma-monogram.jpg.asset.json";
 import lvBeige from "@/assets/lv-alma-beige.jpg.asset.json";
 import lvDamier from "@/assets/lv-alma-damier.jpg.asset.json";
 import lvBrown from "@/assets/lv-alma-brown.jpg.asset.json";
+import givenchyBeige from "@/assets/givenchy-antigona-beige.jpg.asset.json";
 import type { Dict, Lang } from "./i18n";
 
 export type ColorId = "rose" | "beige" | "noir" | "camel" | "bordeaux";
-export type ProductId = ColorId | "celine-triomphe" | "lv-alma-monogram" | "lv-alma-beige" | "lv-alma-damier" | "lv-alma-brown";
+export type ProductId = ColorId | "celine-triomphe" | "lv-alma-monogram" | "lv-alma-beige" | "lv-alma-damier" | "lv-alma-brown" | "givenchy-antigona-beige";
 export type ProductCategoryId = "cardholders" | "women-bags";
 export type ProductType = "cardholder" | "handbag";
 
@@ -189,8 +190,41 @@ const lvBrownCopy = lvCopy(
   },
 );
 
+const givenchyCopy: Record<Lang, ProductCopy> = {
+  fr: {
+    name: "Givenchy Antigona Mini Bag – Beige",
+    category: "Sacs pour femme",
+    shortDesc: "Un design sophistiqué et intemporel qui apporte une touche d'élégance à chaque tenue.",
+    longDesc: "Un design sophistiqué et intemporel qui apporte une touche d'élégance à chaque tenue. Sa silhouette structurée est sublimée par des détails raffinés. Livré avec un dust bag Givenchy et une carte Givenchy.",
+    packagingTitle: "Emballage & accessoires",
+    packagingIntro: "Votre sac est présenté avec :",
+    packagingItems: ["Un dust bag Givenchy", "Une carte Givenchy"],
+    details: ["Silhouette structurée", "Détails raffinés", "Coloris beige"],
+  },
+  en: {
+    name: "Givenchy Antigona Mini Bag – Beige",
+    category: "Women's Bags",
+    shortDesc: "A sophisticated and timeless design that adds a touch of elegance to any outfit.",
+    longDesc: "A sophisticated and timeless design that adds a touch of elegance to any outfit. Features a structured silhouette with refined details. Comes complete with a Givenchy dust bag and Givenchy card.",
+    packagingTitle: "Packaging & Accessories",
+    packagingIntro: "Your handbag is presented with:",
+    packagingItems: ["A Givenchy dust bag", "A Givenchy card"],
+    details: ["Structured silhouette", "Refined details", "Beige finish"],
+  },
+  ar: {
+    name: "حقيبة Givenchy Antigona Mini – بيج",
+    category: "حقائب نسائية",
+    shortDesc: "تصميم راقٍ وخالد يضيف لمسة من الأناقة إلى كل إطلالة.",
+    longDesc: "تصميم راقٍ وخالد يضيف لمسة من الأناقة إلى كل إطلالة. تتميّز بهيكل منظّم وتفاصيل راقية. تأتي مع كيس غبار Givenchy وبطاقة Givenchy.",
+    packagingTitle: "التغليف والإكسسوارات",
+    packagingIntro: "تُقدّم حقيبتك مع:",
+    packagingItems: ["كيس غبار Givenchy", "بطاقة Givenchy"],
+    details: ["هيكل منظّم", "تفاصيل راقية", "لون بيج"],
+  },
+};
+
 const lvBag = (id: ProductId, img: string, copy: Record<Lang, ProductCopy>): Product => ({
-  id, categoryId: "women-bags", type: "handbag", price: 500, img, images: [img], copy,
+  id, categoryId: "women-bags", type: "handbag", price: 499, img, images: [img], copy,
 });
 
 export const WOMEN_BAGS: Product[] = [
@@ -207,6 +241,15 @@ export const WOMEN_BAGS: Product[] = [
   lvBag("lv-alma-beige", lvBeige.url, lvBeigeCopy),
   lvBag("lv-alma-damier", lvDamier.url, lvDamierCopy),
   lvBag("lv-alma-brown", lvBrown.url, lvBrownCopy),
+  {
+    id: "givenchy-antigona-beige",
+    categoryId: "women-bags",
+    type: "handbag",
+    price: 449,
+    img: givenchyBeige.url,
+    images: [givenchyBeige.url],
+    copy: givenchyCopy,
+  },
 ];
 
 export const PRODUCTS: Product[] = [...CARDHOLDERS, ...WOMEN_BAGS];
