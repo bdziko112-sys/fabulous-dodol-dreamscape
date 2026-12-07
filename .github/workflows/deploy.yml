@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: sed -i 's|<BrowserRouter>|<BrowserRouter basename={import.meta.env.BASE_URL}>|' src/App.tsx
+      - run: grep -rl "<BrowserRouter>" src | xargs -r sed -i 's|<BrowserRouter>|<BrowserRouter basename={import.meta.env.BASE_URL}>|'
       - run: npm run build -- --base=/fabulous-dodol-dreamscape/
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
